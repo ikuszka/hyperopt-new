@@ -1,0 +1,32 @@
+# Milyen gyakran fusson le a figyelés (--loop módban), másodpercben.
+# >= 60 ajánlott a provider rate limitek miatt.
+poll_interval_seconds: 300
+
+# Időablak, amin belül az áremelkedést mérjük (perc).
+# Pl. 60 = "az elmúlt 1 órához képest".
+window_minutes: 60
+
+# Az emelkedés küszöbe százalékban. Pl. 20 = +20% váltja ki az értesítést.
+threshold_percent: 20
+
+# Ugyanarról a tokenről ennyi percen belül nem küld újabb értesítést.
+cooldown_minutes: 120
+
+# Az ennél kisebb USD értékű holdingokat (dust) figyelmen kívül hagyja.
+min_usd_value: 25
+
+# Figyelt walletek. A `chain` lehet:
+#   EVM: ethereum, polygon, arbitrum, base, optimism, bsc
+#   Solana: solana
+wallets:
+  - chain: ethereum
+    address: "0x0000000000000000000000000000000000000000"
+    label: "fő ETH wallet"        # opcionális, csak az értesítésben jelenik meg
+  - chain: solana
+    address: "So11111111111111111111111111111111111111112"
+    label: "SOL wallet"
+
+# Discord beállítás. A webhook URL-t a .env-ből olvassa
+# (DISCORD_WEBHOOK_URL), ezt a fájlt nem kell titkosan kezelni.
+discord:
+  username: "Wallet Token Price Alerts"
